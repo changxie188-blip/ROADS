@@ -29,7 +29,7 @@ python tests/test_review3_controls.py
 python tests/test_mechanism10_pair_controls.py
 ```
 
-The separate `tests/test_cox_breslow.py` script checks an alternative Cox loss with grouped ties. The training code uses PAMoE's sorted cumulative risk sets, so its outputs can differ on tied follow-up times. The alternative loss is not used in ROADS.
+For the Cox loss, we follow the [official PAMoE implementation](https://github.com/wjx-error/PAMoE/blob/master/utils/utils_loss.py).
 
 ## Training on your own data
 
