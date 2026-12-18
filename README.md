@@ -4,7 +4,27 @@
 
 AAAI 2027
 
+[Architecture](#architecture) · [Visual results](#visual-results) · [Code guide](#where-to-start) · [Training](#training-on-your-own-data)
+
+## Architecture
+
 ROADS predicts patient risk from whole-slide image features. The Routing-Induced Expert Graph (RiEG) connects experts that process overlapping sets of patches. During training, Censoring-Aware Self-Distillation (CASD) aligns two views of a slide and transfers relative risks for comparable patient pairs.
+
+[![ROADS architecture showing how RiEG combines expert outputs and CASD transfers risk information between slide views](roads-architecture.png)](roads-architecture.png)
+
+## Visual results
+
+### Expert routing in a BRCA slide
+
+[![Patch routing, PAMoE and ROADS aggregation maps, expert pooling weights and four matched tissue regions](brca-expert-routing.png)](brca-expert-routing.png)
+
+We selected this held-out example after evaluation for its clear spatial contrast and favorable risk ranking by ROADS. Each color in panel (b) identifies the selected expert with the highest routing weight for a patch. Expert E4 receives 91.9% of the graph pooling weight for this slide. Regions 1–2 have higher aggregation percentiles under ROADS, while regions 3–4 rank higher under PAMoE.
+
+### Kaplan–Meier curves across five TCGA cohorts
+
+[![Low- and high-risk survival curves for six models on BRCA, HNSC, PAAD, LGG and OV, with ROADS in the rightmost column](kaplan-meier.png)](kaplan-meier.png)
+
+Each panel splits patients at the model’s median predicted risk. Blue and red curves show survival in the low- and high-risk groups, respectively. Shaded bands indicate 95% confidence intervals, and `+` marks censored observations. Each log-rank *p* value compares the two groups within that panel.
 
 ## Where to start
 
